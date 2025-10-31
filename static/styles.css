@@ -1,0 +1,153 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    text-align: center;
+    color: #333;
+}
+
+/* Header styling */
+.page-title, .section-title {
+    color: #4E2A1C; /* Saffron color for headers */
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Notification styling */
+#notification {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Styling for success and error messages */
+.success {
+    color: #28a745; /* Green for success */
+}
+
+.error {
+    color: #dc3545; /* Red for error */
+}
+
+/* Button styling */
+.btn {
+    background-color: #5c4033; /* Saffron color for primary buttons */
+    color: white;
+    padding: 8px 16px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #b36b00; /* Darker saffron for hover state */
+}
+
+/* File input and upload section styling */
+#uploadForm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#uploadForm input[type="file"] {
+    display: none; /* Hide the file input */
+}
+
+#uploadForm label {
+    background-color: #5C4033;
+    color: white;
+    padding: 8px 16px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+#uploadForm label:hover {
+    background-color: #b36b00;
+}
+
+/* Display the file name next to the upload button */
+#fileNameDisplay {
+    font-style: italic;
+    color: #cc7a00;
+    margin-left: 10px;
+}
+
+/* Table styling */
+#uploadsTable {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#uploadsTable th {
+    background-color: #f4f4f4;
+    color: #4E2A1C; /* Saffron color for table headers */
+    padding: 10px;
+    border-bottom: 2px solid #cc7a00;
+    font-weight: bold;
+}
+
+#uploadsTable td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+#uploadsTable th.checkbox-column, #uploadsTable td.checkbox-column {
+    text-align: center;
+}
+
+/* Adjust width for "Select All" column */
+.checkbox-column {
+    width: 10%;
+}
+
+#selectAll {
+    cursor: pointer;
+}
+
+/* Style adjustments for action buttons within the table */
+.actions {
+    margin: 10px 0;
+}
+
+.delete-btn, .download-btn {
+    background-color: #5c4033; /* Saffron color for delete and download buttons */
+}
+
+.delete-btn:hover, .download-btn:hover {
+    background-color: #b36b00; /* Darker saffron on hover */
+}
+
+/* Notification styling adjustments */
+.notification {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.success {
+    color: #28a745; /* Green for success messages */
+}
+
+.error {
+    color: #dc3545; /* Red for error messages */
+}
+#uploadsTable th:nth-child(1) {
+    width: 5%; /* Number column */
+}
+#uploadsTable th:nth-child(2) {
+    width: 55%; /* File Name column */
+}
+#uploadsTable th:nth-child(3) {
+    width: 25%; /* Upload Time column */
+}
+#uploadsTable th.checkbox-column {
+    width: 15%; /* Select All column */
+}

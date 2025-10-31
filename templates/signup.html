@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Create Your Account</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .split-container {
+        display: flex;
+        width: 100%;
+        height: 100vh;
+      }
+
+      .left-panel {
+        flex: 1;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.95) 0%,
+          rgba(118, 75, 162, 0.95) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .left-panel::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        top: -250px;
+        right: -250px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .left-panel::after {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        bottom: -150px;
+        left: -150px;
+        animation: float 8s ease-in-out infinite reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(30px);
+        }
+      }
+
+      .left-content {
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+        text-align: center;
+      }
+
+      .logo {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .left-content h2 {
+        font-size: 42px;
+        margin-bottom: 20px;
+        line-height: 1.3;
+        font-weight: 600;
+      }
+
+      .left-content p {
+        font-size: 18px;
+        line-height: 1.6;
+        opacity: 0.95;
+        margin-bottom: 40px;
+      }
+
+      .features {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: left;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px 20px;
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+      }
+
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      .right-panel {
+        flex: 1;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px;
+        overflow-y: auto;
+      }
+
+      .form-container {
+        width: 100%;
+        max-width: 500px;
+        animation: fadeInRight 0.6s ease;
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .header {
+        margin-bottom: 40px;
+      }
+
+      .header h1 {
+        color: #333;
+        font-size: 36px;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .header p {
+        color: #666;
+        font-size: 16px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        color: #555;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: #fff;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      }
+
+      .form-group input.error {
+        border-color: #ff6b6b;
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      .password-strength {
+        height: 4px;
+        background: #e0e0e0;
+        border-radius: 2px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .password-strength-bar {
+        height: 100%;
+        width: 0;
+        transition: all 0.3s ease;
+        border-radius: 2px;
+      }
+
+      .strength-weak {
+        width: 33%;
+        background: #ff6b6b;
+      }
+      .strength-medium {
+        width: 66%;
+        background: #ffd93d;
+      }
+      .strength-strong {
+        width: 100%;
+        background: #51cf66;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+
+      .checkbox-group label {
+        color: #666;
+        font-size: 14px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .checkbox-group a {
+        color: #667eea;
+        text-decoration: none;
+      }
+
+      .checkbox-group a:hover {
+        text-decoration: underline;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      .divider {
+        text-align: center;
+        margin: 30px 0;
+        position: relative;
+      }
+
+      .divider::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 100%;
+        height: 1px;
+        background: #e0e0e0;
+      }
+
+      .divider span {
+        background: white;
+        padding: 0 15px;
+        color: #999;
+        font-size: 13px;
+        position: relative;
+      }
+
+      .social-login {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .social-btn {
+        padding: 14px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .social-btn:hover {
+        border-color: #667eea;
+        background: #f8f9ff;
+        transform: translateY(-2px);
+      }
+
+      .footer-text {
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .footer-text a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-text a:hover {
+        text-decoration: underline;
+      }
+
+      .success-message {
+        background: #51cf66;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 20px;
+        display: none;
+        font-weight: 500;
+      }
+
+      .success-message.show {
+        display: block;
+        animation: fadeInRight 0.4s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="split-container">
+      <!-- Left Panel -->
+      <div class="left-panel">
+        <div class="left-content">
+          <div class="logo">nCloud</div>
+          <h2>Join Our Elegant Cloud Service</h2>
+          <p>
+            Create an account to unlock exclusive features and connect with
+            thousands of users worldwide.
+          </p>
+
+          <div class="features">
+            <div class="feature-item">
+              <div class="feature-icon">🚀</div>
+              <div>
+                <strong>Fast & Secure</strong><br />
+                <small>Industry-standard security</small>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🎯</div>
+              <div>
+                <strong>Premium Features</strong><br />
+                <small>Access to all tools & resources</small>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">💎</div>
+              <div>
+                <strong>24/7 Support</strong><br />
+                <small>We're here to help anytime</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <div class="form-container">
+          <div class="success-message" id="successMessage">
+            ✓ Account created successfully!
+          </div>
+
+          <div class="header">
+            <h1>Create Account</h1>
+            <p>Get started with your free account today</p>
+          </div>
+
+          <form id="signupForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  placeholder="John"
+                  required
+                />
+                <span class="error-message" id="firstNameError"
+                  >Only English letters allowed</span
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Doe"
+                  required
+                />
+                <span class="error-message" id="lastNameError"
+                  >Only English letters allowed</span
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+              <span class="error-message" id="emailError"
+                >Please enter a valid email address</span
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a strong password"
+                required
+              />
+              <div class="password-strength">
+                <div class="password-strength-bar" id="strengthBar"></div>
+              </div>
+              <span class="error-message" id="passwordError"
+                >Password must be at least 8 characters</span
+              >
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms" name="terms" required />
+              <label for="terms"
+                >I agree to the <a href="#">Terms & Conditions</a> and
+                <a href="#">Privacy Policy</a></label
+              >
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+          </form>
+
+          <div class="divider">
+            <span>OR CONTINUE WITH</span>
+          </div>
+
+          <div class="social-login">
+            <button class="social-btn" onclick="socialLogin('google')">
+              <svg width="18" height="18" viewBox="0 0 18 18">
+                <path
+                  fill="#4285F4"
+                  d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707 0-.593.102-1.17.282-1.709V4.958H.957C.347 6.173 0 7.548 0 9c0 1.452.348 2.827.957 4.042l3.007-2.335z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                />
+              </svg>
+              Google
+            </button>
+            <button class="social-btn" onclick="socialLogin('facebook')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+              Facebook
+            </button>
+          </div>
+
+          <div class="footer-text">
+            Already have an account?
+            <a href="#">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("signupForm");
+      const firstName = document.getElementById("firstName");
+      const lastName = document.getElementById("lastName");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const strengthBar = document.getElementById("strengthBar");
+      const successMessage = document.getElementById("successMessage");
+
+      // Password strength checker
+      password.addEventListener("input", function () {
+        const value = this.value;
+        const strength = calculatePasswordStrength(value);
+
+        strengthBar.className = "password-strength-bar";
+        if (strength === "weak") strengthBar.classList.add("strength-weak");
+        if (strength === "medium") strengthBar.classList.add("strength-medium");
+        if (strength === "strong") strengthBar.classList.add("strength-strong");
+      });
+
+      function calculatePasswordStrength(password) {
+        if (password.length < 6) return "weak";
+
+        let strength = 0;
+        if (password.length >= 8) strength++;
+        if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+        if (strength <= 1) return "weak";
+        if (strength <= 3) return "medium";
+        return "strong";
+      }
+
+      // Real-time validation
+      function validateField(field, errorId, validationFn) {
+        field.addEventListener("blur", function () {
+          const errorEl = document.getElementById(errorId);
+          if (!validationFn(this.value)) {
+            this.classList.add("error");
+            errorEl.classList.add("show");
+          } else {
+            this.classList.remove("error");
+            errorEl.classList.remove("show");
+          }
+        });
+
+        field.addEventListener("input", function () {
+          if (this.classList.contains("error") && validationFn(this.value)) {
+            this.classList.remove("error");
+            document.getElementById(errorId).classList.remove("show");
+          }
+        });
+      }
+
+      validateField(
+        firstName,
+        "firstNameError",
+        (val) => val.trim().length >= 2 && /^[a-zA-Z]+$/.test(val.trim())
+      );
+      validateField(
+        lastName,
+        "lastNameError",
+        (val) => val.trim().length >= 2 && /^[a-zA-Z]+$/.test(val.trim())
+      );
+      validateField(email, "emailError", (val) => {
+        // Comprehensive email validation
+        const emailRegex =
+          /^[a-zA-Z0-9]([a-zA-Z0-9._-]{0,63})?[a-zA-Z0-9]@[a-zA-Z0-9]([a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?(\.[a-zA-Z]{2,})+$/;
+
+        // Additional security checks
+        if (!emailRegex.test(val)) return false;
+
+        // Check for disposable/temporary email domains
+        const disposableDomains = [
+          "tempmail.com",
+          "guerrillamail.com",
+          "throwaway.email",
+          "10minutemail.com",
+          "mailinator.com",
+        ];
+        const domain = val.split("@")[1]?.toLowerCase();
+        if (disposableDomains.includes(domain)) {
+          document.getElementById("emailError").textContent =
+            "Disposable email addresses are not allowed";
+          return false;
+        }
+
+        // Check for consecutive dots
+        if (val.includes("..")) return false;
+
+        // Check email length
+        if (val.length > 254) return false;
+
+        // Reset error message to default
+        document.getElementById("emailError").textContent =
+          "Please enter a valid email address";
+        return true;
+      });
+      validateField(password, "passwordError", (val) => val.length >= 8);
+
+      // Form submission
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Validate all fields
+        let isValid = true;
+
+        if (
+          firstName.value.trim().length < 2 ||
+          !/^[a-zA-Z]+$/.test(firstName.value.trim())
+        ) {
+          firstName.classList.add("error");
+          document.getElementById("firstNameError").classList.add("show");
+          isValid = false;
+        }
+
+        if (
+          lastName.value.trim().length < 2 ||
+          !/^[a-zA-Z]+$/.test(lastName.value.trim())
+        ) {
+          lastName.classList.add("error");
+          document.getElementById("lastNameError").classList.add("show");
+          isValid = false;
+        }
+
+        // Comprehensive email validation
+        const emailRegex =
+          /^[a-zA-Z0-9]([a-zA-Z0-9._-]{0,63})?[a-zA-Z0-9]@[a-zA-Z0-9]([a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?(\.[a-zA-Z]{2,})+$/;
+
+        if (!emailRegex.test(email.value)) {
+          email.classList.add("error");
+          document.getElementById("emailError").textContent =
+            "Please enter a valid email address";
+          document.getElementById("emailError").classList.add("show");
+          isValid = false;
+        } else {
+          // Check for disposable email domains
+          const disposableDomains = [
+            "tempmail.com",
+            "guerrillamail.com",
+            "throwaway.email",
+            "10minutemail.com",
+            "mailinator.com",
+          ];
+          const domain = email.value.split("@")[1]?.toLowerCase();
+          if (disposableDomains.includes(domain)) {
+            email.classList.add("error");
+            document.getElementById("emailError").textContent =
+              "Disposable email addresses are not allowed";
+            document.getElementById("emailError").classList.add("show");
+            isValid = false;
+          } else if (email.value.includes("..") || email.value.length > 254) {
+            email.classList.add("error");
+            document.getElementById("emailError").textContent =
+              "Please enter a valid email address";
+            document.getElementById("emailError").classList.add("show");
+            isValid = false;
+          }
+        }
+
+        if (password.value.length < 8) {
+          password.classList.add("error");
+          document.getElementById("passwordError").classList.add("show");
+          isValid = false;
+        }
+
+        if (!document.getElementById("terms").checked) {
+          alert(
+            "You must agree to the Terms and Conditions before continuing."
+          );
+          isValid = false;
+        }
+
+        if (isValid) {
+          // Show success message
+          successMessage.classList.add("show");
+
+          // Reset form
+          form.reset();
+          strengthBar.className = "password-strength-bar";
+
+          // Hide success message after 3 seconds
+          setTimeout(() => {
+            successMessage.classList.remove("show");
+          }, 3000);
+        }
+      });
+
+      function socialLogin(provider) {
+        alert(
+          `${
+            provider.charAt(0).toUpperCase() + provider.slice(1)
+          } login would be handled here`
+        );
+      }
+    </script>
+  </body>
+</html>

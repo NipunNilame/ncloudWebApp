@@ -1,0 +1,115 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #5C4033; /* Primary Dark Brown */
+    text-align: center;
+    color: #F5F5F5; /* Off-White for contrast */
+}
+
+/* Header styling */
+h1, h2 {
+    color: #EFEFEF; /* Off-white */
+    font-weight: bold;
+}
+
+/* Notification styling */
+#notification {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Styling for success and error messages */
+.success {
+    color: #8FBC8F; /* Muted Green for success */
+}
+
+.error {
+    color: #CD5C5C; /* Muted Red for error */
+}
+
+/* Button styling */
+.btn {
+    background-color: #8B5A2B; /* Accent Darker Brown */
+    color: #F5F5F5; /* Off-White Text */
+    padding: 8px 16px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #A47551; /* Lighter Brown on hover */
+}
+
+/* File input and upload section styling */
+#uploadForm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#uploadForm input[type="file"] {
+    display: none; /* Hide the file input */
+}
+
+#uploadForm label {
+    background-color: #8B5A2B;
+    color: #F5F5F5;
+    padding: 8px 16px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+#uploadForm label:hover {
+    background-color: #A47551;
+}
+
+/* Table styling */
+#uploadsTable {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#uploadsTable th {
+    background-color: #5C4033;
+    color: #EFEFEF; /* Off-white for headers */
+    padding: 10px;
+    border-bottom: 2px solid #A47551;
+}
+
+#uploadsTable td {
+    padding: 10px;
+    border-bottom: 1px solid #8B5A2B;
+    color: #F5F5F5;
+}
+
+/* Checkbox and Select All styling */
+.checkbox-column {
+    text-align: center;
+    width: 12%;
+}
+
+#selectAll {
+    cursor: pointer;
+}
+#uploadsTable th:nth-child(1) {
+    width: 5%; /* Number column */
+}
+#uploadsTable th:nth-child(2) {
+    width: 55%; /* File Name column */
+}
+#uploadsTable th:nth-child(3) {
+    width: 25%; /* Upload Time column */
+}
+#uploadsTable th.checkbox-column {
+    width: 15%; /* Select All column */
+}
